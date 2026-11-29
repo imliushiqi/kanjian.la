@@ -58,7 +58,7 @@
 
 #### 预览
 
-1. 克隆仓库到本地 `git clone https://github.com/Seven-Steven/kanjian.la.git`
+1. 克隆仓库到本地 `git clone https://github.com/imliushiqi/kanjian.la.git`
 1. 进入代码目录 `cd kanjian.la`
 1. 使用 Docker 运行代码
 
@@ -252,7 +252,7 @@ CI 还会使用 `jekyll/builder:4.2.0` 容器执行 `jekyll build --future`，�
 | Secret         | `ANTHROPIC_AUTH_TOKEN`     | Bearer 认证令牌；同时传入 Action 的启动认证输入，但实际网关认证由该变量生成 `Authorization: Bearer` Header |
 | Secret（可选） | `ANTHROPIC_CUSTOM_HEADERS` | Provider 所需的附加请求头                                                                                  |
 
-交付分支和 PR 不再使用 `NAVIGATION_BOT_TOKEN`。改用 GitHub App installation token：先在 GitHub 创建 App；创建完成后进入该 App 的 **Install App**（或 **Configure**）页面，在安装时选择 **Only select repositories**，仅选择 `seven-steven/kanjian.la`，不要选择 **All repositories**。随后生成私钥，并将 App 的 Client ID 与私钥分别保存为 `NAVIGATION_APP_CLIENT_ID` 和 `NAVIGATION_APP_PRIVATE_KEY`。工作流通过固定版本的 `actions/create-github-app-token` 创建短期 installation token，供 Claude Action 读取 Issue 上下文，并用于推送 `agent/issue-<编号>` 分支及创建/更新 PR。
+交付分支和 PR 不再使用 `NAVIGATION_BOT_TOKEN`。改用 GitHub App installation token：先在 GitHub 创建 App；创建完成后进入该 App 的 **Install App**（或 **Configure**）页面，在安装时选择 **Only select repositories**，仅选择 `imliushiqi/kanjian.la`，不要选择 **All repositories**。随后生成私钥，并将 App 的 Client ID 与私钥分别保存为 `NAVIGATION_APP_CLIENT_ID` 和 `NAVIGATION_APP_PRIVATE_KEY`。工作流通过固定版本的 `actions/create-github-app-token` 创建短期 installation token，供 Claude Action 读取 Issue 上下文，并用于推送 `agent/issue-<编号>` 分支及创建/更新 PR。
 
 该 GitHub App 的最小仓库权限为：
 
@@ -260,11 +260,11 @@ CI 还会使用 `jekyll/builder:4.2.0` 容器执行 `jekyll build --future`，�
 - **Issues: Read-only**：向 Claude Action 提供已批准 Issue 的上下文；
 - **Pull requests: Read and write**：创建或更新 PR。
 
-不要为这个 App 授予超出上述用途的权限。现有 `TOKEN` 不属于导航 Agent 凭据，仍只用于部署工作流将站点数据同步至 `seven-steven/webstack-jekyll`（Webstack sync）。
+不要为这个 App 授予超出上述用途的权限。现有 `TOKEN` 不属于导航 Agent 凭据，仍只用于部署工作流将站点数据同步至 `imliushiqi/webstack-jekyll`（Webstack sync）。
 
 #### 治理与合并保护
 
-- `.github/CODEOWNERS` 要求 `@Seven-Steven` 审核 `.github/`、Issue Form、工作流、Agent 提示词、`_config.yml`、`_data/sites.yml` 与 `assets/image/logo/`。
+- `.github/CODEOWNERS` 要求 `@imliushiqi` 审核 `.github/`、Issue Form、工作流、Agent 提示词、`_config.yml`、`_data/sites.yml` 与 `assets/image/logo/`。
 - 面向 `jekyll` 的 Agent PR 会运行 `Enforce navigation agent PR scope`：人工导航分支使用 `agent/issue-<编号>`，URL 移除分支使用 `agent/url-check-issue-<编号>`；两者都必须来自本仓库并关联仍获批准的 Issue。人工导航 PR 仅可修改 `_data/sites.yml` 和直接子级 Logo，URL 移除 PR 仅可修改 `_data/sites.yml`。
 - 面向 `jekyll` 的内容验证检查为 `Validate navigation data`，包含全部 Ruby 测试、站点数据校验与 Jekyll Docker 构建；这是 Agent PR 需要通过的确定性检查。
 - `jekyll` 分支的 ruleset / required checks 应要求所有者的 CODEOWNERS 审批，并要求上述 `Enforce navigation agent PR scope` 与 `Validate navigation data` 检查通过后才能合并。请在 GitHub 仓库设置中保持这些保护启用。

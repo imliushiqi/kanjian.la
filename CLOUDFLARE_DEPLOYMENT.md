@@ -21,7 +21,7 @@
 #### 步骤
 
 1. **Fork 本仓库**
-   - 访问 [https://github.com/Seven-Steven/kanjian.la](https://github.com/Seven-Steven/kanjian.la)
+   - 访问 [https://github.com/imliushiqi/kanjian.la](https://github.com/imliushiqi/kanjian.la)
    - 点击右上角的 `Fork` 按钮，将仓库 fork 到你的 GitHub 账户
 
 2. **登录 Cloudflare**
@@ -89,7 +89,7 @@
 3. **构建网站**
    ```bash
    # 克隆仓库
-   git clone https://github.com/Seven-Steven/kanjian.la.git
+   git clone https://github.com/imliushiqi/kanjian.la.git
    cd kanjian.la
    
    # 使用 Docker 构建（推荐）
@@ -248,6 +248,6 @@ chmod +x build.sh && ./build.sh
 
 如果你在部署过程中遇到问题，可以：
 
-1. 查看本项目的 [Issues](https://github.com/Seven-Steven/kanjian.la/issues)
+1. 查看本项目的 [Issues](https://github.com/imliushiqi/kanjian.la/issues)
 2. 参考 [Cloudflare Community](https://community.cloudflare.com/)
 3. 提交新的 Issue 寻求帮助

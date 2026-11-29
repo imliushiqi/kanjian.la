@@ -3,7 +3,7 @@
 Gem::Specification.new do |spec|
   spec.name          = "kanjian.la"
   spec.version       = "0.1.0"
-  spec.authors       = ["seven-steven"]
+  spec.authors       = ["imliushiqi"]
   spec.email         = ["seven@diqigan.cn"]
 
   spec.summary       = "A navigation theme for jekyll"

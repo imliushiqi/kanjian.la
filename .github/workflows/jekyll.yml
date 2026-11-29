@@ -60,12 +60,12 @@ jobs:
       - name: Checkout source repository
         uses: actions/checkout@v4.2.2
         with:
-          repository: seven-steven/kanjian.la
+          repository: imliushiqi/kanjian.la
           path: source
       - name: Checkout target reporitory
         uses: actions/checkout@v4.2.2
         with:
-          repository: seven-steven/webstack-jekyll
+          repository: imliushiqi/webstack-jekyll
           path: target
           token: ${{ secrets.TOKEN }}
       - name: Sync data
@@ -76,7 +76,7 @@ jobs:
           rsync -a source/_data/sites.yml target/_data/webstack.yml
           rsync -a --delete source/assets/image/logo/ target/assets/images/logos/
           cd target
-          git config user.name 'seven-steven'
+          git config user.name 'imliushiqi'
           git config user.email 'seven@diqigan.cn'
           git add -A .
           if git diff --cached --quiet; then
