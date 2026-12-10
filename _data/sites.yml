@@ -1805,6 +1805,18 @@
             info:
               - icon: ri-github-fill
                 url: https://github.com/GerritCodeReview/gerrit
+        - title: Rex
+          url: https://www.superlogical.com/rex
+          description: Ghostty 团队打造的原生终端，内置多路复用器，会话跨设备接续，可用脚本和 AI agent 驱动
+          logo: superlogical.com-rex.png
+          icons:
+            status:
+              - icon: ri-english-input
+                title: 英文
+            info:
+              - icon: ri-book-2-line
+                title: 文档
+                url: https://www.superlogical.com/rex/docs/
         - title: Mermaid
           url: https://mermaid.live/
           description: 超简单的文本绘图工具
