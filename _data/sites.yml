@@ -611,6 +611,18 @@
           url: https://appstoreprice.org/zh/apps
           description: 对比 App 订阅套餐在不同国家的价格差异
           logo: appstoreprice.org.png
+        - title: 遥控搭子
+          url: https://remote.zfdang.com/
+          description: 开源的蓝牙遥控器语音输入与桌面控制工具，纯本地音频桥接，支持 macOS 与 Windows
+          logo: remote.zfdang.com.png
+          icons:
+            info:
+              - icon: ri-github-fill
+                title: Github
+                url: https://github.com/zfdang/remote-buddy
+              - icon: ri-github-fill
+                title: Windows 版
+                url: https://github.com/zfdang/remote-buddy-windows
 
     - name: Chrome
       links:
